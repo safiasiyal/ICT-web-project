@@ -1,0 +1,267 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customize Your Food | FoodieHub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+
+    <style>
+        .topping-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            margin: 20px 0;
+        }
+
+        .topping-card {
+            border: 1px solid #e5e0e9;
+            border-radius: 14px;
+            padding: 14px;
+            background: #fff;
+        }
+
+        .topping-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: contain;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .topping-card label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+        }
+
+        .topping-card p {
+            margin: 8px 0 0;
+        }
+
+        @media (max-width: 520px) {
+            .topping-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="site-header">
+    <div class="container nav-container">
+        <a href="index.html" class="logo">🍔 FoodieHub</a>
+        <nav class="navbar">
+            <a href="index.html">Home</a>
+            <a href="menu.html">Menu</a>
+            <a href="deals.html">Deals</a>
+            <a href="customize.html">Customize</a>
+            <a href="about.html">About</a>
+            <a href="reviews.html">Reviews</a>
+            <a href="contact.html">Contact</a>
+            <a href="cart.html">Cart 🛒</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="page-banner">
+        <p class="eyebrow">MAKE IT YOUR WAY</p>
+        <h1>Customize Your Food</h1>
+        <p>Create your favourite meal just the way you like it!</p>
+    </section>
+
+    <section class="form-card">
+        <h2>Build Your Meal</h2>
+        <p>Select your food, size and favourite toppings.</p>
+
+        <form id="customize-form">
+
+            <label for="food-type">Choose Your Food</label>
+            <select id="food-type" name="food-type" required>
+                <option value="Pizza" data-price="500">Pizza - Rs. 500</option>
+                <option value="Burger" data-price="300">Burger - Rs. 300</option>
+                <option value="Sandwich" data-price="250">Sandwich - Rs. 250</option>
+                <option value="Fries" data-price="200">Fries - Rs. 200</option>
+            </select>
+
+            <label for="food-size">Choose Size</label>
+            <select id="food-size" name="food-size" required>
+                <option value="Small" data-extra="0">Small (+ Rs. 0)</option>
+                <option value="Regular" data-extra="150">Regular (+ Rs. 150)</option>
+                <option value="Large" data-extra="350">Large (+ Rs. 350)</option>
+            </select>
+
+            <h3>Choose Your Toppings</h3>
+            <p>Select any toppings you want. Their prices will be added to your total.</p>
+
+            <div class="topping-grid">
+
+                <article class="topping-card">
+                    <img src="images/extra-cheese.png"
+                         alt="Extra Cheese">
+                    <label>
+                        <input type="checkbox" name="topping"
+                               value="Extra Cheese" data-extra="100">
+                        Extra Cheese
+                    </label>
+                    <p>Rs. 100</p>
+                </article>
+
+                <article class="topping-card">
+                    <img src="images/mushrooms.png"
+                         alt="Mushrooms">
+                    <label>
+                        <input type="checkbox" name="topping"
+                               value="Mushrooms" data-extra="80">
+                        Mushrooms
+                    </label>
+                    <p>Rs. 80</p>
+                </article>
+
+                <article class="topping-card">
+                    <img src="images/olives.png"
+                         alt="Olives">
+                    <label>
+                        <input type="checkbox" name="topping"
+                               value="Olives" data-extra="60">
+                        Olives
+                    </label>
+                    <p>Rs. 60</p>
+                </article>
+
+                <article class="topping-card">
+                    <img src="images/jalapenos.png"
+                         alt="Jalapenos">
+                    <label>
+                        <input type="checkbox" name="topping"
+                               value="Jalapenos" data-extra="70">
+                        Jalapenos
+                    </label>
+                    <p>Rs. 70</p>
+                </article>
+
+            </div>
+
+            <label for="special-notes">Special Instructions</label>
+            <textarea id="special-notes" name="special-notes"
+                      placeholder="Example: Less spicy, extra cheese..."
+                      rows="3"></textarea>
+
+            <h3 id="custom-total">Total: Rs. 500</h3>
+
+            <button type="submit" class="btn btn-primary">
+                Add Customized Food to Cart
+            </button>
+
+            <p id="custom-message" class="success-message"
+               aria-live="polite"></p>
+
+        </form>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <p>© 2026 FoodieHub | Made with ❤️ for food lovers</p>
+</footer>
+
+<script>
+(function () {
+    const form = document.getElementById("customize-form");
+    const foodType = document.getElementById("food-type");
+    const foodSize = document.getElementById("food-size");
+    const toppingInputs = document.querySelectorAll('input[name="topping"]');
+    const totalText = document.getElementById("custom-total");
+    const message = document.getElementById("custom-message");
+
+    function calculateTotal() {
+        let total = Number(foodType.selectedOptions[0].dataset.price);
+        total += Number(foodSize.selectedOptions[0].dataset.extra);
+
+        toppingInputs.forEach(function (topping) {
+            if (topping.checked) {
+                total += Number(topping.dataset.extra);
+            }
+        });
+
+        totalText.textContent = "Total: Rs. " + total;
+        return total;
+    }
+
+    foodType.addEventListener("change", calculateTotal);
+    foodSize.addEventListener("change", calculateTotal);
+
+    toppingInputs.forEach(function (topping) {
+        topping.addEventListener("change", calculateTotal);
+    });
+
+    form.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const selectedToppings = Array.from(toppingInputs)
+            .filter(function (topping) {
+                return topping.checked;
+            })
+            .map(function (topping) {
+                return topping.value;
+            });
+
+        const notes = document.getElementById("special-notes").value.trim();
+        const size = foodSize.value;
+        const food = foodType.value;
+        const total = calculateTotal();
+
+        const itemName = food + " (" + size + ")" +
+            (selectedToppings.length
+                ? " - " + selectedToppings.join(", ")
+                : "") +
+            (notes ? " - Note: " + notes : "");
+
+        let cart = [];
+
+        try {
+            const savedCart = localStorage.getItem("foodiehub_cart_v1");
+            cart = savedCart ? JSON.parse(savedCart) : [];
+            if (!Array.isArray(cart)) cart = [];
+        } catch (error) {
+            cart = [];
+        }
+
+        const existingItem = cart.find(function (item) {
+            return item.name === itemName;
+        });
+
+        if (existingItem) {
+            existingItem.quantity = (Number(existingItem.quantity) || 1) + 1;
+        } else {
+            cart.push({
+                name: itemName,
+                price: total,
+                quantity: 1
+            });
+        }
+
+        localStorage.setItem("foodiehub_cart_v1", JSON.stringify(cart));
+
+        message.textContent = "Your customized food has been added to the cart!";
+        calculateTotal();
+
+        const cartCount = document.getElementById("cart-count");
+        if (cartCount) {
+            const count = cart.reduce(function (sum, item) {
+                return sum + (Number(item.quantity) || 1);
+            }, 0);
+            cartCount.textContent = count;
+        }
+    });
+
+    calculateTotal();
+})();
+</script>
+
+</body>
+</html>

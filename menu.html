@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Menu | FoodieHub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+
+<header class="site-header">
+    <div class="container nav-container">
+        <a class="logo" href="index.html">🍔 FoodieHub</a>
+        <nav class="navbar">
+            <a href="index.html">Home</a>
+            <a href="menu.html">Menu</a>
+            <a href="deals.html">Deals</a>
+            <a href="customize.html">Customize</a>
+            <a href="about.html">About</a>
+            <a href="reviews.html">Reviews</a>
+            <a href="contact.html">Contact</a>
+            <a href="cart.html">Cart 🛒</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="page-banner">
+        <p class="eyebrow">FRESH AND DELICIOUS</p>
+        <h1>Explore Our Menu</h1>
+        <p>Choose your favourite meal and add it to your cart.</p>
+    </section>
+
+   
+<div class="category-buttons" style="margin:25px 0;">
+    <button type="button" class="btn btn-secondary category-btn active" data-filter="all">All</button>
+    <button type="button" class="btn btn-secondary category-btn" data-filter="pizza">Pizza</button>
+    <button type="button" class="btn btn-secondary category-btn" data-filter="burger">Burgers</button>
+    <button type="button" class="btn btn-secondary category-btn" data-filter="fries">Fries</button>
+    <button type="button" class="btn btn-secondary category-btn" data-filter="sandwich">Sandwiches</button>
+    <button type="button" class="btn btn-secondary category-btn" data-filter="drink">Drinks</button>
+</div>
+
+
+    <section class="features">
+
+        <article class="food-card" data-category="pizza">
+            <img class="food-image" src="images/cheese-pizza.png" alt="Cheese Pizza">
+            <h3>Cheese Pizza</h3>
+            <p>Rs 950</p>
+            <button class="btn btn-primary add-to-cart" data-name="Cheese Pizza" data-price="950">Add to Cart</button>
+        </article>
+
+        <article class="food-card" data-category="pizza">
+            <img class="food-image" src="images/pepperoni-pizza.png" alt="Pepperoni Pizza">
+            <h3>Pepperoni Pizza</h3>
+            <p>Rs 1150</p>
+            <button class="btn btn-primary add-to-cart" data-name="Pepperoni Pizza" data-price="1150">Add to Cart</button>
+        </article>
+
+        <article class="food-card" data-category="pizza">
+            <img class="food-image" src="images/veggie-pizza.png" alt="Veggie Pizza">
+            <h3>Veggie Pizza</h3>
+            <p>Rs 1050</p>
+            <button class="btn btn-primary add-to-cart" data-name="Veggie Pizza" data-price="1050">Add to Cart</button>
+        </article>
+
+        <article class="food-card" data-category="pizza">
+            <img class="food-image" src="images/chicken-pizza.png" alt="Chicken Pizza">
+            <h3>Chicken Pizza</h3>
+            <p>Rs 1200</p>
+            <button class="btn btn-primary add-to-cart" data-name="Chicken Pizza" data-price="1200">Add to Cart</button>
+        </article>
+
+        <article class="food-card" data-category="burger">
+            <img class="food-image" src="images/chicken-burger.png" alt="Chicken Burger">
+            <h3>Chicken Burger</h3>
+            <p>Rs 450</p>
+            <button class="btn btn-primary add-to-cart" data-name="Chicken Burger" data-price="450">Add to Cart</button>
+        </article>
+
+        <article class="food-card" data-category="burger">
+            <img class="food-image" src="images/cheese-burger.png" alt="Cheese Burger">
+            <h3>Cheese Burger</h3>
+            <p>Rs 500</p>
+            <button class="btn btn-primary add-to-cart" data-name="Cheese Burger" data-price="500">Add to Cart</button>
+        </article>
+
+        <article class="food-card" data-category="burger">
+            <img class="food-image" src="images/double-burger.png" alt="Double Burger">
+            <h3>Double Burger</h3>
+            <p>Rs 650</p>
+            <button class="btn btn-primary add-to-cart" data-name="Double Burger" data-price="650">Add to Cart</button>
+        </article>
+
+        <article class="food-card" data-category="fries">
+            <img class="food-image" src="images/fries.png" alt="Classic Fries">
+            <h3>Classic Fries</h3>
+            <p>Rs 250</p>
+            <button class="btn btn-primary add-to-cart" data-name="Classic Fries" data-price="250">Add to Cart</button>
+        </article>
+
+        <article class="food-card" data-category="fries">
+            <img class="food-image" src="images/loaded-fries.png" alt="Loaded Fries">
+            <h3>Loaded Fries</h3>
+            <p>Rs 380</p>
+            <button class="btn btn-primary add-to-cart" data-name="Loaded Fries" data-price="380">Add to Cart</button>
+        </article>
+
+        <article class="food-card" data-category="sandwich">
+            <img class="food-image" src="images/club-sandwich.png" alt="Club Sandwich">
+            <h3>Club Sandwich</h3>
+            <p>Rs 480</p>
+            <button class="btn btn-primary add-to-cart" data-name="Club Sandwich" data-price="480">Add to Cart</button>
+        </article>
+
+        <article class="food-card" data-category="sandwich">
+            <img class="food-image" src="images/grilled-sandwich.png" alt="Grilled Sandwich">
+            <h3>Grilled Sandwich</h3>
+            <p>Rs 350</p>
+            <button class="btn btn-primary add-to-cart" data-name="Grilled Sandwich" data-price="350">Add to Cart</button>
+        </article>
+
+        <article class="food-card" data-category="drink">
+            <img class="food-image" src="images/cola.png" alt="Cola">
+            <h3>Cola</h3>
+            <p>Rs 150</p>
+            <button class="btn btn-primary add-to-cart" data-name="Cola" data-price="150">Add to Cart</button>
+        </article>
+
+        <article class="food-card" data-category="drink">
+            <img class="food-image" src="images/lemonade.png" alt="Fresh Lemonade">
+            <h3>Fresh Lemonade</h3>
+            <p>Rs 180</p>
+            <button class="btn btn-primary add-to-cart" data-name="Fresh Lemonade" data-price="180">Add to Cart</button>
+        </article>
+
+        <article class="food-card" data-category="drink">
+            <img class="food-image" src="images/orange-juice.png" alt="Orange Juice">
+            <h3>Orange Juice</h3>
+            <p>Rs 220</p>
+            <button class="btn btn-primary add-to-cart" data-name="Orange Juice" data-price="220">Add to Cart</button>
+        </article>
+
+        <article class="food-card" data-category="drink">
+            <img class="food-image" src="images/mango-juice.png" alt="Mango Juice">
+            <h3>Mango Juice</h3>
+            <p>Rs 220</p>
+            <button class="btn btn-primary add-to-cart" data-name="Mango Juice" data-price="220">Add to Cart</button>
+        </article>
+
+        <article class="food-card" data-category="drink">
+            <img class="food-image" src="images/chocolate-milkshake.png" alt="Chocolate Milkshake">
+            <h3>Chocolate Milkshake</h3>
+            <p>Rs 300</p>
+            <button class="btn btn-primary add-to-cart" data-name="Chocolate Milkshake" data-price="300">Add to Cart</button>
+        </article>
+
+        <article class="food-card" data-category="drink">
+            <img class="food-image" src="images/iced-tea.png" alt="Iced Tea">
+            <h3>Iced Tea</h3>
+            <p>Rs 200</p>
+            <button class="btn btn-primary add-to-cart" data-name="Iced Tea" data-price="200">Add to Cart</button>
+        </article>
+
+    </section>
+</main>
+
+<footer class="site-footer">
+    <p>© 2026 FoodieHub | Made with ❤️ for food lovers</p>
+</footer>
+
+</body>
+</html>

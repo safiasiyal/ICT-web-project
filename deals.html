@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special Deals | FoodieHub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+    <style>
+        .deal-badge {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 0.2rem 0.6rem;
+            border-radius: 999px;
+            background: rgba(255, 159, 28, 0.16);
+            color: #ff9f1c;
+            margin-bottom: 0.5rem;
+        }
+        .food-card-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-top: 0.75rem;
+        }
+    </style>
+</head>
+<body>
+
+<header class="site-header">
+    <div class="container nav-container">
+        <a class="logo" href="index.html">🍔 FoodieHub</a>
+        <nav class="navbar" aria-label="Main Navigation">
+            <a href="index.html">Home</a>
+            <a href="menu.html">Menu</a>
+            <a href="deals.html" aria-current="page">Deals</a>
+            <a href="customize.html">Customize</a>
+            <a href="about.html">About</a>
+            <a href="reviews.html">Reviews</a>
+            <a href="contact.html">Contact</a>
+            <a href="cart.html">Cart 🛒</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="page-banner">
+        <p class="eyebrow">SAVE MORE, EAT MORE</p>
+        <h1>Our Special Deals</h1>
+        <p>Delicious food, amazing combinations and great prices!</p>
+    </section>
+
+    <section class="food-grid" id="deals-grid">
+
+        <article class="food-card">
+            <img class="food-image"
+                 src="images/cheese-pizza.png"
+                 alt="Big Pizza Combo"
+                 loading="lazy"
+                 data-fallback="images/veggie-pizza.png">
+            <div class="food-card-content">
+                <span class="deal-badge">Combo Deal</span>
+                <h2>Big Pizza Combo</h2>
+                <p>One large pizza with two refreshing drinks.</p>
+                <div class="food-card-meta">
+                    <p class="price">Rs. 1,399</p>
+                    <button class="btn btn-primary add-to-cart"
+                        type="button"
+                        data-name="Big Pizza Combo"
+                        data-price="1399">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+        </article>
+
+        <article class="food-card">
+            <img class="food-image"
+                 src="images/chicken-burger.png"
+                 alt="Burger Buddy"
+                 loading="lazy"
+                 data-fallback="images/cheese-burger.png">
+            <div class="food-card-content">
+                <span class="deal-badge">Solo Saver</span>
+                <h2>Burger Buddy</h2>
+                <p>Chicken burger, crispy fries and a drink.</p>
+                <div class="food-card-meta">
+                    <p class="price">Rs. 699</p>
+                    <button class="btn btn-primary add-to-cart"
+                        type="button"
+                        data-name="Burger Buddy"
+                        data-price="699">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+        </article>
+
+        <article class="food-card">
+            <img class="food-image"
+                 src="images/veggie-pizza.png"
+                 alt="Pizza and Fries Deal"
+                 loading="lazy"
+                 data-fallback="images/cheese-pizza.png">
+            <div class="food-card-content">
+                <span class="deal-badge">Classic Pair</span>
+                <h2>Pizza &amp; Fries</h2>
+                <p>A personal pizza served with classic fries.</p>
+                <div class="food-card-meta">
+                    <p class="price">Rs. 799</p>
+                    <button class="btn btn-primary add-to-cart"
+                        type="button"
+                        data-name="Pizza and Fries Deal"
+                        data-price="799">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+        </article>
+
+        <article class="food-card">
+            <img class="food-image"
+                 src="images/double-burger.jpg"
+                 alt="Family Portion"
+                 loading="lazy"
+                 data-fallback="images/cheese-burger.png">
+            <div class="food-card-content">
+                <span class="deal-badge">Group Box</span>
+                <h2>Family Portion</h2>
+                <p>Two burgers, fries and four drinks.</p>
+                <div class="food-card-meta">
+                    <p class="price">Rs. 2,999</p>
+                    <button class="btn btn-primary add-to-cart"
+                        type="button"
+                        data-name="Family Portion"
+                        data-price="2999">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+        </article>
+
+        <article class="food-card">
+            <img class="food-image"
+                 src="images/cheese-burger.png"
+                 alt="Burger Duo"
+                 loading="lazy"
+                 data-fallback="images/double-burger.jpg">
+            <div class="food-card-content">
+                <span class="deal-badge">Shareable</span>
+                <h2>Burger Duo</h2>
+                <p>Two delicious burgers to enjoy together.</p>
+                <div class="food-card-meta">
+                    <p class="price">Rs. 899</p>
+                    <button class="btn btn-primary add-to-cart"
+                        type="button"
+                        data-name="Burger Duo"
+                        data-price="899">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+        </article>
+
+        <article class="food-card">
+            <img class="food-image"
+                 src="images/grilled-sandwich.png"
+                 alt="Sandwich Combo"
+                 loading="lazy"
+                 data-fallback="images/cheese-burger.png">
+            <div class="food-card-content">
+                <span class="deal-badge">Quick Bite</span>
+                <h2>Sandwich Combo</h2>
+                <p>Grilled sandwich with a refreshing drink.</p>
+                <div class="food-card-meta">
+                    <p class="price">Rs. 449</p>
+                    <button class="btn btn-primary add-to-cart"
+                        type="button"
+                        data-name="Sandwich Combo"
+                        data-price="449">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+        </article>
+
+    </section>
+</main>
+
+<footer class="site-footer">
+    <p>© 2026 FoodieHub | Made with ❤️ for food lovers</p>
+</footer>
+
+<script>
+    // Safe fallback if a local image path fails to load
+    document.querySelectorAll('.food-image').forEach((img) => {
+        img.addEventListener('error', () => {
+            const fallback = img.getAttribute('data-fallback');
+            if (fallback && img.dataset.fallbackApplied !== 'true') {
+                img.dataset.fallbackApplied = 'true';
+                img.src = fallback;
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodieHub | Home</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+
+<header class="site-header">
+    <div class="container nav-container">
+        <a class="logo" href="index.html">🍔 FoodieHub</a>
+        <nav class="navbar">
+            <a href="index.html">Home</a>
+            <a href="menu.html">Menu</a>
+            <a href="deals.html">Deals</a>
+            <a href="customize.html">Customize</a>
+            <a href="about.html">About</a>
+            <a href="reviews.html">Reviews</a>
+            <a href="contact.html">Contact</a>
+            <a href="cart.html">Cart 🛒</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section class="container" style="padding-top:35px;padding-bottom:30px;">
+        <div class="promo-banner" style="padding:55px 20px;text-align:center;border-radius:22px;">
+            <p class="eyebrow">WELCOME TO FOODIEHUB</p>
+            <h1 style="font-size:clamp(32px,5vw,54px);">Good Food, Good Mood!</h1>
+            <p>Delicious pizza, juicy burgers, crispy fries and more.</p>
+            <p>Find your favourite food at FoodieHub.</p>
+            <a href="menu.html" class="btn btn-primary">Explore Menu</a>
+            <a href="cart.html" class="btn btn-secondary">View Cart 🛒</a>
+        </div>
+    </section>
+
+    <section class="container" style="padding-bottom:45px;">
+        <h2 style="text-align:center;">Our Popular Food</h2>
+        <p style="text-align:center;">Choose your favourite food!</p>
+
+        <div class="features">
+            <article class="food-card">
+                <img class="food-image" src="images/cheese-pizza.png" alt="Cheese Pizza">
+                <h3>Cheese Pizza</h3>
+                <p>Cheesy and delicious pizza.</p>
+                <p><strong>Rs 950</strong></p>
+                <button class="btn btn-primary add-to-cart"
+                    data-name="Cheese Pizza" data-price="950">Add to Cart</button>
+            </article>
+
+            <article class="food-card">
+                <img class="food-image" src="images/chicken-burger.png" alt="Chicken Burger">
+                <h3>Chicken Burger</h3>
+                <p>A tasty chicken burger.</p>
+                <p><strong>Rs 450</strong></p>
+                <button class="btn btn-primary add-to-cart"
+                    data-name="Chicken Burger" data-price="450">Add to Cart</button>
+            </article>
+
+            <article class="food-card">
+                <img class="food-image" src="images/fries.png" alt="Classic Fries">
+                <h3>Classic Fries</h3>
+                <p>Golden and crispy fries.</p>
+                <p><strong>Rs 250</strong></p>
+                <button class="btn btn-primary add-to-cart"
+                    data-name="Classic Fries" data-price="250">Add to Cart</button>
+            </article>
+        </div>
+
+        <p style="text-align:center;margin:25px 0;">
+            <a href="menu.html" class="btn btn-secondary">Explore Full Menu</a>
+        </p>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <p>© 2026 FoodieHub | Made with ❤️ for food lovers</p>
+</footer>
+
+</body>
+</html>

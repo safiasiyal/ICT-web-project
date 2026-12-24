@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Reviews | FoodieHub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+
+<header class="site-header">
+    <div class="container nav-container">
+        <a class="logo" href="index.html">🍔 FoodieHub</a>
+
+        <nav class="navbar">
+            <a href="index.html">Home</a>
+            <a href="menu.html">Menu</a>
+            <a href="deals.html">Deals</a>
+            <a href="customize.html">Customize</a>
+            <a href="about.html">About</a>
+            <a href="reviews.html">Reviews</a>
+            <a href="contact.html">Contact</a>
+            <a href="cart.html">Cart 🛒</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="page-banner">
+        <p class="eyebrow">YOUR OPINION MATTERS</p>
+        <h1>Customer Reviews ⭐</h1>
+        <p>Share your experience with FoodieHub.</p>
+    </section>
+
+    <section class="form-card">
+        <h2>What People Say</h2>
+        <p>Here you can read reviews submitted by visitors.</p>
+        <div id="reviews-list" class="features">
+            <p>No reviews yet. Be the first to share your feedback!</p>
+        </div>
+    </section>
+
+    <section class="form-card">
+        <h2>Write Your Review ✍️</h2>
+
+        <form id="review-form">
+            <label for="review-name">Your Name</label>
+            <input
+                type="text"
+                id="review-name"
+                maxlength="40"
+                placeholder="Enter your name"
+                required
+            >
+
+            <label for="review-rating">Your Rating</label>
+            <select id="review-rating" required>
+                <option value="">Choose your rating</option>
+                <option value="5">⭐⭐⭐⭐⭐ - Excellent</option>
+                <option value="4">⭐⭐⭐⭐ - Very Good</option>
+                <option value="3">⭐⭐⭐ - Good</option>
+                <option value="2">⭐⭐ - Fair</option>
+                <option value="1">⭐ - Needs Improvement</option>
+            </select>
+
+            <label for="review-text">Your Feedback</label>
+            <textarea
+                id="review-text"
+                rows="4"
+                maxlength="500"
+                placeholder="Tell us what you think..."
+                required
+            ></textarea>
+
+            <button type="submit" class="btn btn-primary">
+                Submit Review ⭐
+            </button>
+
+            <p id="review-message" class="success-message"
+               aria-live="polite"></p>
+        </form>
+
+        <p><small>Reviews are saved in this browser only, not on an online server.</small></p>
+    </section>
+
+    <section class="promo-banner">
+        <h2>Hungry for Something Delicious?</h2>
+        <p>Explore the menu and find your favourite food.</p>
+        <a href="menu.html" class="btn btn-primary">Explore Menu 🍕</a>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <p>© 2026 FoodieHub | Made with ❤️ for food lovers</p>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const form = document.getElementById("review-form");
+    const list = document.getElementById("reviews-list");
+    const message = document.getElementById("review-message");
+    const storageKey = "foodiehub_reviews_v1";
+
+    function getReviews() {
+        try {
+            const saved = JSON.parse(localStorage.getItem(storageKey));
+            return Array.isArray(saved) ? saved : [];
+        } catch (error) {
+            return [];
+        }
+    }
+
+    function renderReviews() {
+        const reviews = getReviews();
+        list.replaceChildren();
+
+        if (reviews.length === 0) {
+            const empty = document.createElement("p");
+            empty.textContent = "No reviews yet. Be the first to share your feedback!";
+            list.appendChild(empty);
+            return;
+        }
+
+        reviews.slice().reverse().forEach(function (review) {
+            const card = document.createElement("div");
+            card.className = "food-card";
+
+            const heading = document.createElement("h3");
+            heading.textContent = review.name;
+
+            const stars = document.createElement("p");
+            stars.textContent = "⭐".repeat(review.rating);
+
+            const content = document.createElement("p");
+            content.textContent = review.text;
+
+            card.append(heading, stars, content);
+            list.appendChild(card);
+        });
+    }
+
+    form.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const name = document.getElementById("review-name").value.trim();
+        const rating = Number(document.getElementById("review-rating").value);
+        const reviewText = document.getElementById("review-text").value.trim();
+
+        if (!name || !reviewText || rating < 1 || rating > 5) {
+            message.textContent = "Please complete all fields correctly.";
+            return;
+        }
+
+        const reviews = getReviews();
+        reviews.push({
+            name: name,
+            rating: rating,
+            text: reviewText
+        });
+
+        try {
+            localStorage.setItem(storageKey, JSON.stringify(reviews));
+            message.textContent = "Thank you! Your review has been saved.";
+            form.reset();
+            renderReviews();
+        } catch (error) {
+            message.textContent = "Review could not be saved in this browser.";
+        }
+    });
+
+    renderReviews();
+});
+</script>
+
+</body>
+</html>

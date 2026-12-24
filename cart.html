@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Cart | FoodieHub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+
+<header class="site-header">
+    <div class="container nav-container">
+        <a class="logo" href="index.html">🍔 FoodieHub</a>
+        <nav class="navbar">
+            <a href="index.html">Home</a>
+            <a href="menu.html">Menu</a>
+            <a href="deals.html">Deals</a>
+            <a href="customize.html">Customize</a>
+            <a href="about.html">About</a>
+            <a href="reviews.html">Reviews</a>
+            <a href="contact.html">Contact</a>
+            <a href="cart.html">Cart 🛒</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <section class="page-banner">
+        <p class="eyebrow">YOUR FAVOURITES</p>
+        <h1>My Shopping Cart 🛒</h1>
+        <p>Review your items before placing your order.</p>
+    </section>
+
+    <section class="form-card">
+        <div id="cart-items">
+            <p>Your cart is loading...</p>
+        </div>
+
+        <div class="cart-summary">
+           <h2>Total: <span id="cart-total">Rs 0</span></h2>
+        </div>
+
+        <div class="cart-actions">
+            <a href="menu.html" class="btn btn-secondary">
+                Continue Shopping
+            </a>
+
+            <a href="order.html" class="btn btn-primary">
+                Proceed to Order →
+            </a>
+        </div>
+
+        <p id="cart-page-message" class="success-message"
+           aria-live="polite"></p>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <p>© 2026 FoodieHub | Made with ❤️ for food lovers</p>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const checkoutLink = document.querySelector(
+        'a[href="order.html"]'
+    );
+
+    if (checkoutLink) {
+        checkoutLink.addEventListener("click", function (event) {
+            let cart = [];
+
+            try {
+                cart = JSON.parse(
+                    localStorage.getItem("foodiehub_cart_v1")
+                ) || [];
+            } catch (error) {
+                cart = [];
+            }
+
+            if (cart.length === 0) {
+                event.preventDefault();
+                document.getElementById("cart-page-message").textContent =
+                    "Your cart is empty! Please add food items first.";
+            }
+        });
+    }
+});
+</script>
+
+</body>
+</html>
